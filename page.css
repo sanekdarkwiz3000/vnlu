@@ -1,0 +1,85 @@
+/* Страница профиля. Дождь здесь идёт только в шапке, и за стеклом не город, а шапка профиля её хозяина */
+.page .city, .page .rain { position: absolute; inset: 0 0 auto; height: var(--sky, 80svh); }
+.page .hero { height: auto; min-height: clamp(500px, 80svh, 800px); grid-template-rows: auto 1fr; }
+.page .hero.alone { min-height: 100svh; }
+.page .hero::after { height: 74%; background: linear-gradient(transparent, rgba(6, 11, 16, .7) 52%, var(--night)); }
+.scene { align-self: end; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 clamp(34px, 4vw, 66px); align-items: end; padding: 60px 0 clamp(26px, 5vh, 52px); }
+.scene[hidden] { display: none; }
+.scene .choices { justify-self: start; margin-top: 26px; width: min(420px, 100%); }
+
+/* Портрет говорящего слева от окна с репликой, как в самих новеллах */
+.face { position: relative; width: clamp(150px, 14.5vw, 236px); aspect-ratio: 1; margin: 0 0 6px clamp(14px, 1.6vw, 26px); display: grid; place-items: center; border-radius: 6px; font: 400 clamp(60px, 6vw, 96px)/1 var(--show); color: #fff; background: linear-gradient(140deg, hsl(var(--h) 52% 54%), hsl(calc(var(--h) + 45) 56% 34%)); }
+.face > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.face .frame { position: absolute; inset: -12.5%; width: 125%; height: 125%; max-width: none; }
+.page .say { width: auto; padding: 0; justify-self: stretch; cursor: default; }
+.page .who { font-size: clamp(28px, 3.3vw, 54px); line-height: 1.15; letter-spacing: -.02em; margin-bottom: 14px; overflow-wrap: anywhere; }
+.page .who.tint { color: oklch(from var(--nc) clamp(.74, l, .95) c h); }
+.page .line { min-height: 0; max-width: 46em; font-size: clamp(17px, 1.55vw, 25px); white-space: pre-line; overflow-wrap: anywhere; }
+.facts { margin-top: 16px; color: var(--fog); max-width: none; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 16px; }
+.links button { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(238, 240, 234, .35); }
+
+.page main > section { padding-top: clamp(64px, 11vh, 130px); }
+.page main > section:last-child { padding-bottom: 0; }
+.page h2 { font-size: clamp(27px, 3vw, 48px); }
+
+/* ---------- Персонажи и лучшие новеллы: заголовок сбоку, карточки справа ---------- */
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.1fr); gap: 26px clamp(30px, 4vw, 70px); }
+.five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 34px clamp(12px, 1.5vw, 26px); }
+.card { display: block; text-decoration: none; min-width: 0; }
+.card b { display: block; margin-top: 11px; font-weight: 500; font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+.card small { display: block; margin-top: 3px; font-size: 15px; line-height: 1.4; color: var(--fog); }
+a.card:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.cover { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 5 / 7; border-radius: 5px; background: #16222a; }
+.cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover > i { padding: 12px; font-style: normal; text-align: center; font-size: 15px; line-height: 1.35; color: var(--fog); overflow-wrap: anywhere; }
+.cover > em { position: absolute; left: 0; bottom: 0; min-width: 44px; padding: 5px 10px 6px; border-radius: 0 5px 0 0; background: rgba(6, 11, 16, .86); color: var(--lamp); font: 400 16px/1.2 var(--show); text-align: center; }
+/* Откровенная обложка размыта, пока на неё не нажмут */
+.cover.shy > img { filter: blur(22px) brightness(.75); transform: scale(1.15); }
+.cover > u { display: none; position: relative; padding: .45em 1em; border-radius: 6px; background: rgba(6, 11, 16, .82); font-size: 14px; text-decoration: none; }
+.cover.shy > u { display: block; }
+.card:hover .cover.shy > u { background: var(--lamp); color: #1c1206; }
+
+/* ---------- Арты: ряды одной высоты, картинки целиком ---------- */
+.gallery { display: flex; flex-wrap: wrap; gap: 12px; margin: clamp(24px, 4vh, 44px) calc(var(--edge) * -.45) 0; }
+.gallery::after { content: ""; flex: 999 0 0; }
+.gallery button { flex: var(--r) 1 calc(var(--r) * clamp(120px, 14.5vw, 250px)); aspect-ratio: var(--r); min-width: 0; background: #16222a; cursor: zoom-in; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Библиотека ---------- */
+.shelf-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 18px 40px; margin-bottom: clamp(24px, 4vh, 44px); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.tabs button { padding: 6px 0; color: var(--fog); box-shadow: inset 0 -2px transparent; }
+.tabs button:hover { color: var(--chalk); }
+.tabs [aria-pressed="true"] { color: var(--chalk); box-shadow: inset 0 -2px var(--lamp); }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(104px, 10.5vw, 176px), 1fr)); gap: 32px clamp(12px, 1.3vw, 22px); }
+.shelf .card b { font-size: 16px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.shelf .cover > em { font-size: 14px; min-width: 38px; }
+.rest { margin-top: 38px; padding: 6px 0; color: var(--lamp); text-decoration: underline; text-underline-offset: 6px; }
+.rest:hover { color: var(--chalk); }
+
+/* ---------- Откуда страница ---------- */
+.made { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px clamp(30px, 6vw, 110px); align-items: center; padding: clamp(80px, 14vh, 160px) var(--edge) clamp(40px, 7vh, 80px); }
+.made[hidden] { display: none; }
+.made h2 { margin-bottom: 14px; }
+.made > div:last-child { justify-self: end; width: min(440px, 100%); }
+.made .choice { background: var(--lamp); color: #1c1206; box-shadow: none; }
+.made .choice small { color: #4b3414; }
+.made .choice:hover { background: var(--chalk); }
+.made .more-link { display: block; margin-top: 16px; text-align: center; }
+
+@media (max-width: 1000px) { .row { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .made { grid-template-columns: 1fr; }
+  .five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .made > div:last-child { justify-self: stretch; width: auto; }
+}
+@media (max-width: 600px) {
+  .page .hero { min-height: 76svh; }
+  .scene { grid-template-columns: 1fr; gap: 34px; padding-top: 110px; }
+  .face { width: 124px; }
+  .five, .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; }
+  .card b, .shelf .card b { font-size: 14px; } .card small { font-size: 13px; }
+  .cover > i { padding: 6px; font-size: 13px; } .cover > em { min-width: 34px; padding: 4px 7px 5px; font-size: 13px; }
+  .gallery { gap: 8px; margin-left: calc(var(--edge) * -1); margin-right: calc(var(--edge) * -1); }
+}
