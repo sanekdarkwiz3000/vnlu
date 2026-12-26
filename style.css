@@ -1,0 +1,170 @@
+/* Одна ночь у мокрого окна. Стекло видно в начале и в конце, между ними тёмная комната со скринами. */
+:root {
+  --night: #060b10; --room: #0a1118; --chalk: #eef0ea; --fog: #9fafb4; --lamp: #ffc27d; --name: #ff93ad;
+  --edge: clamp(20px, 5vw, 88px); --gap: clamp(110px, 17vh, 210px);
+  --show: "Zen Antique", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); scroll-behavior: smooth; scrollbar-color: #2c3a42 var(--night); }
+body { font: 400 18px/1.6 "Onest", system-ui, sans-serif; color: var(--chalk); overflow-x: clip; }
+h2, h3, dt, .line, .choice, .clock, .lead { font-family: var(--show); font-weight: 400; }
+h2 { font-size: clamp(42px, 6.4vw, 104px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+h3, dt { font-size: 25px; line-height: 1.25; }
+p { max-width: 58ch; text-wrap: pretty; }
+p + p { margin-top: 14px; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-color: rgba(238, 240, 234, .35); }
+a:hover { text-decoration-color: currentColor; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 4px; }
+.note { color: var(--fog); font-size: 16px; }
+
+.city, .rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.city { background: #0b161d var(--city, none) center / cover; }
+.glass { position: relative; }
+main > section { position: relative; overflow-x: clip; background: var(--night); padding: var(--gap) var(--edge) 0; }
+main > section:last-child { padding-bottom: var(--gap); }
+
+/* ---------- Первый экран ---------- */
+.hero { height: 100vh; height: 100svh; min-height: 560px; display: grid; grid-template-rows: auto 1fr auto; padding: 0 var(--edge); }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 46%; z-index: -1; background: linear-gradient(transparent, rgba(6, 11, 16, .82) 78%, var(--night)); }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+.top span { display: flex; gap: clamp(18px, 2.4vw, 36px); }
+.top .tg-icon { width: 19px; height: 19px; margin-right: 8px; vertical-align: -3px; }
+.brand { display: flex; align-items: center; gap: 12px; font: 400 26px var(--show); text-decoration: none; }
+.brand img { width: 38px; height: 38px; }
+.choices { align-self: center; justify-self: center; display: grid; gap: 12px; width: min(620px, 100%); }
+.choice { display: block; padding: 17px 28px 19px; text-align: center; text-decoration: none; font-size: clamp(21px, 2vw, 27px); line-height: 1.25; background: rgba(6, 11, 16, .74); box-shadow: inset 0 0 0 1px rgba(238, 240, 234, .16); transition: background-color .25s, color .25s, box-shadow .25s; }
+.choice small { display: block; font: 400 15px/1.4 "Onest", sans-serif; color: var(--fog); transition: color .25s; }
+.choice:hover, .choice:focus-visible { background: var(--lamp); color: #1c1206; box-shadow: none; }
+.choice:hover small, .choice:focus-visible small { color: #4b3414; }
+.say { position: relative; width: min(1180px, 100%); justify-self: center; padding: 0 0 clamp(18px, 4vh, 44px); cursor: pointer; }
+.who { font: 400 23px var(--show); color: var(--name); margin-bottom: 8px; }
+.line { font-size: clamp(23px, 2.55vw, 39px); line-height: 1.36; min-height: calc(1.36em * 3); max-width: 32em; text-wrap: pretty; }
+.line i { font-style: normal; opacity: 0; }
+.keys { display: flex; gap: 28px; margin-top: 12px; }
+.keys[hidden] { display: none; }
+.keys button { color: var(--fog); padding: 6px 0; font-size: 16px; }
+.keys button:hover { color: var(--chalk); }
+.keys [data-next] { margin-left: auto; color: var(--lamp); }
+.say.typing [data-next] { opacity: .45; }
+.top, .choices, .say, .hero::after { transition: opacity .5s; }
+.hero.hide { cursor: pointer; }
+.hero.hide > *, .hero.hide::after { opacity: 0; pointer-events: none; }
+
+/* ---------- Скрины ---------- */
+.shot { display: block; width: 100%; cursor: zoom-in; }
+.shot img { width: 100%; }
+.intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px clamp(30px, 6vw, 110px); align-items: end; margin-bottom: clamp(40px, 7vh, 84px); }
+
+.library { padding-top: clamp(60px, 10vh, 120px); }
+.tilt { perspective: 1600px; margin: 0 calc(var(--edge) * -.45); }
+
+.library .lead { margin: clamp(90px, 15vh, 170px) 0 clamp(20px, 4vh, 44px); }
+/* Скрин страницы растворяется снизу: описание на нём обрезано на полуслове */
+.novel { width: auto; margin: 0 calc(var(--edge) * -1); }
+.novel img { mask-image: linear-gradient(#000 70%, transparent 99%); }
+
+/* ---------- Часы ---------- */
+main > .hours { background: linear-gradient(var(--night), rgba(6, 11, 16, .3) 16%, rgba(6, 11, 16, .42) 38%, var(--night) 66%); }
+.clock { font-size: clamp(84px, 24.5vw, 480px); line-height: .95; letter-spacing: 0; max-width: none; white-space: nowrap; color: var(--lamp); margin: 2vh 0 4vh; display: flex; justify-content: space-between; }
+.clock span { display: block; width: .56em; text-align: center; }
+.clock span.c { width: .24em; }
+.cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px clamp(30px, 6vw, 110px); margin-bottom: clamp(50px, 9vh, 100px); }
+.lead { font-size: clamp(24px, 2.3vw, 36px); line-height: 1.35; max-width: 22em; }
+
+/* ---------- Арты ---------- */
+.art { display: grid; grid-template-columns: 1.75fr 1fr; gap: 40px clamp(30px, 5vw, 90px); align-items: center; padding-left: 0 !important; }
+.art h2 { font-size: clamp(40px, 4.6vw, 76px); margin-bottom: 26px; }
+.cgs { position: relative; overflow: hidden; container-type: inline-size; }
+.cgs img { width: 100%; }
+.cg { position: absolute; top: 28.14%; height: 65.4%; width: 31.3%; overflow: hidden; border-radius: 1cqw; display: grid; place-items: center; }
+.cg:nth-of-type(1) { left: 1.73%; --x: 0 } .cg:nth-of-type(2) { left: 34.79%; --x: 1 } .cg:nth-of-type(3) { left: 67.85%; --x: 2 }
+.cg::before { content: ""; position: absolute; inset: -4cqw; background: url(img/garbro.webp) calc(-1.73cqw - 33.06cqw * var(--x) + 4cqw) calc(-7.56cqw + 4cqw) / 100cqw auto no-repeat; filter: blur(2.4cqw) brightness(.8); transition: opacity .45s; }
+.cg span { position: relative; padding: .5em 1.1em; background: rgba(6, 11, 16, .8); border-radius: 8px; font-size: clamp(11px, 1.5cqw, 16px); transition: opacity .3s; }
+.cg:hover span { background: var(--lamp); color: #1c1206; }
+.cg.open::before, .cg.open span { opacity: 0; }
+
+.player { width: 100%; margin-top: 14px; border-radius: 0 8px 8px 0; }
+
+/* ---------- Друзья и профиль ---------- */
+/* Доли подобраны по пропорциям скринов, поэтому высота у них одинаковая */
+.pair { display: grid; grid-template-columns: .7527fr 2.299fr; gap: 16px; margin: 0 calc(var(--edge) * -.45); }
+
+/* ---------- Рамки ---------- */
+.framing { padding-left: 0 !important; padding-right: 0 !important; }
+.framing .intro { padding: 0 var(--edge); }
+.own { display: inline-block; margin: 18px 0 10px; cursor: pointer; font: 400 24px var(--show); color: var(--lamp); text-decoration: underline 1px; text-underline-offset: 6px; }
+.own:hover { color: var(--chalk); }
+.own input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.own:focus-within { outline: 2px solid var(--lamp); outline-offset: 6px; }
+.reel { overflow-x: auto; scrollbar-width: none; padding: 14px 0; }
+.reel ul { display: flex; gap: clamp(34px, 3.4vw, 58px); width: max-content; padding: 24px var(--edge); list-style: none; }
+.reel li { position: relative; width: clamp(104px, 11vw, 176px); aspect-ratio: 1; }
+.reel .pic { width: 100%; height: 100%; border-radius: 6px; background: #24404c var(--city, none) var(--x) var(--y) / 674% auto; }
+.reel .pic.mine { background: var(--mine) center / cover; }
+.reel .frame { position: absolute; inset: -12.5%; width: 125%; height: 125%; max-width: none; }
+.reel span { position: absolute; top: calc(100% + 19%); left: 0; right: 0; text-align: center; font-size: 14px; color: var(--fog); white-space: nowrap; }
+.reel ul { padding-bottom: 62px; }
+
+/* ---------- Остальное ---------- */
+.more h2 { margin-bottom: clamp(36px, 6vh, 70px); }
+.more dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(36px, 6vh, 64px) clamp(30px, 5vw, 90px); }
+.more dd { margin: 10px 0 0; color: var(--fog); max-width: 36ch; }
+
+/* ---------- Рассвет ---------- */
+.end { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr auto; gap: 40px clamp(30px, 6vw, 110px); align-items: end; padding: 32vh var(--edge) 32px; }
+.end::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--night), rgba(6, 11, 16, 0) 24%, rgba(6, 11, 16, .12) 45%, rgba(6, 11, 16, .88) 82%); }
+.get .choice { max-width: 460px; margin: 28px 0 18px; background: var(--lamp); color: #1c1206; box-shadow: none; }
+.get .choice small { color: #4b3414; }
+.get .choice:hover { background: var(--chalk); }
+.get .tg { display: flex; justify-content: center; align-items: center; gap: 16px; text-align: left; margin: 26px 0 0; background: rgba(6, 11, 16, .74); color: var(--chalk); box-shadow: inset 0 0 0 1px rgba(238, 240, 234, .22); }
+.get .tg small { color: var(--fog); }
+.tg .tg-icon { width: 40px; height: 40px; flex: none; }
+.get .tg:hover, .get .tg:focus-visible { background: var(--chalk); color: #1c1206; }
+.get .tg:hover small, .get .tg:focus-visible small { color: #4b3414; }
+.aside { display: grid; gap: 28px; }
+.aside h3 { margin-bottom: 8px; }
+.aside p, .aside ul { font-size: 16px; }
+.aside ul { padding-left: 1.1em; max-width: 58ch; }
+.aside li + li { margin-top: 5px; }
+.thanks { grid-column: 1 / -1; max-width: none; font-size: 15px; color: var(--fog); margin-top: 12px; }
+
+dialog { color: inherit; border: 0; padding: 0; }
+dialog::backdrop { background: rgba(3, 6, 9, .93); }
+.zoom { max-width: none; max-height: none; margin: auto; background: none; cursor: zoom-out; }
+.zoom img { max-width: 96vw; max-height: 94vh; width: auto; }
+.log { margin: auto; width: min(780px, 92vw); max-height: 86vh; padding: clamp(24px, 4vw, 52px); background: var(--room); }
+.log ol { list-style: none; padding: 0; display: grid; gap: 20px; font: 400 clamp(19px, 1.7vw, 24px)/1.42 var(--show); }
+.log button { margin-top: 30px; color: var(--lamp); }
+
+/* ---------- Движение от прокрутки, без перехвата самой прокрутки ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tilt .shot { transform-origin: 50% 0; animation: lay linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    @keyframes lay { from { transform: rotateX(38deg) scale(.86); opacity: .35; } }
+    .reel { overflow: hidden; }
+    .reel ul { animation: reel linear both; animation-timeline: view(); }
+    .reel.back ul { animation-direction: reverse; }
+    @keyframes reel { from { transform: translateX(0); } to { transform: translateX(calc(100vw - 100%)); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  .intro, .cols, .art, .end { grid-template-columns: 1fr; }
+  .line { min-height: calc(1.36em * 5); }
+  .keys { gap: 20px; }
+  .art { padding-right: 0 !important; }
+  .player { height: 62px; object-fit: cover; object-position: 0 50%; border-radius: 0; }
+  .art > div:not(.media) { padding: 0 var(--edge); }
+  .library .shot img, .hours .shot img, .profile img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 0 0; }
+  .end::before { background: linear-gradient(var(--night), rgba(6, 11, 16, 0) 16%, rgba(6, 11, 16, .5) 40%, rgba(6, 11, 16, .9) 75%); }
+  .tilt { margin: 0 calc(var(--edge) * -1); }
+  .hours .shot { margin: 0 calc(var(--edge) * -1); width: 100vw; }
+  .pair { grid-template-columns: 1fr; margin: 0 calc(var(--edge) * -1); }
+  .more dl { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (min-width: 1100px) { .line { min-height: calc(1.36em * 2); } }
+@media (max-height: 640px) and (min-width: 861px) { .choice { padding: 11px 24px 13px; } .line { min-height: calc(1.36em * 2); } }
