@@ -99,8 +99,9 @@ main > .hours { background: linear-gradient(var(--night), rgba(6, 11, 16, .3) 16
 .own input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .own:focus-within { outline: 2px solid var(--lamp); outline-offset: 6px; }
 .reel { overflow-x: auto; scrollbar-width: none; padding: 14px 0; }
-.reel ul { display: flex; gap: clamp(34px, 3.4vw, 58px); width: max-content; padding: 24px var(--edge); list-style: none; }
-.reel li { position: relative; width: clamp(104px, 11vw, 176px); aspect-ratio: 1; }
+.reel ul { display: flex; width: max-content; padding: 24px 0; list-style: none; }
+.reel li { position: relative; flex: none; width: clamp(104px, 11vw, 176px); aspect-ratio: 1; margin-right: clamp(34px, 3.4vw, 58px); }
+.reel .again { display: none; }
 .reel .pic { width: 100%; height: 100%; border-radius: 6px; background: #24404c var(--city, none) var(--x) var(--y) / 674% auto; }
 .reel .pic.mine { background: var(--mine) center / cover; }
 .reel .frame { position: absolute; inset: -12.5%; width: 125%; height: 125%; max-width: none; }
@@ -143,11 +144,15 @@ dialog::backdrop { background: rgba(3, 6, 9, .93); }
   @supports (animation-timeline: view()) {
     .tilt .shot { transform-origin: 50% 0; animation: lay linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
     @keyframes lay { from { transform: rotateX(38deg) scale(.86); opacity: .35; } }
-    .reel { overflow: hidden; }
-    .reel ul { animation: reel linear both; animation-timeline: view(); }
-    .reel.back ul { animation-direction: reverse; }
-    @keyframes reel { from { transform: translateX(0); } to { transform: translateX(calc(100vw - 100%)); } }
   }
+  /* Рамки едут по кругу: в ряду две одинаковые половины, поэтому сдвиг на половину незаметен. Верхний ряд вправо, нижний влево */
+  .reel { overflow: hidden; }
+  .reel .again { display: block; }
+  .reel ul { animation: reel calc(var(--n, 25) * 5s) linear infinite reverse paused; }
+  .reel.back ul { animation-direction: normal; }
+  .framing.near .reel ul { animation-play-state: running; }
+  .framing .reel:hover ul { animation-play-state: paused; }
+  @keyframes reel { to { transform: translateX(-50%); } }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 

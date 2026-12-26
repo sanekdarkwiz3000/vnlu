@@ -102,9 +102,10 @@ document.addEventListener('visibilitychange', () => {
 $$('.cg').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-label', b.classList.toggle('open') ? 'Размыть арт' : 'Открыть арт')));
 
 // ---------- Рамки ----------
-const FREE = ['Снег', 'Клёны', 'Розы', 'Волны', 'Бамбук', 'Кот', 'Бант', 'Сердечки', 'Карамель', 'Облака', 'Неон', 'Пиксели', 'Глитч', 'Микросхема', 'Мех', 'Киноплёнка', 'Демон', 'Ангел', 'Пламя', 'Руны', 'Космос', 'Луна', 'Тушь', 'Полароид', 'Ар-деко', 'Шестерни', 'Тории', 'Кинцуги', 'Пианино', 'Гирлянда'];
+const FREE = ['Снег', 'Клёны', 'Розы', 'Волны', 'Бамбук', 'Кот', 'Бант', 'Сердечки', 'Карамель', 'Облака', 'Неон', 'Пиксели', 'Глитч', 'Микросхема', 'Мех', 'Киноплёнка', 'Демон', 'Ангел', 'Пламя', 'Руны', 'Космос', 'Луна', 'Тушь', 'Полароид', 'Ар-деко', 'Шестерни', 'Тории', 'Кинцуги', 'Пианино', 'Гирлянда',
+  'Дождь', 'Сухие розы', 'Паутина', 'Ворон', 'Осколки', 'Цепи', 'Свечи', 'Готика', 'Паучья лилия', 'Сожжённое письмо', 'Кости', 'Синие бабочки'];
 const ALL = [...FREE.map((n, i) => [2001 + i, n]), ...[10, 50, 100, 200, 500, 750, 1000].map((h) => [h, `${h} часов`])];
-// Кот первым рядом с понятными, часовые вперемешку: ряд не должен быть однообразным
+// Мрачные, милые и часовые вперемешку: ряд не должен быть однообразным
 const order = ALL.map((x, i) => [(i * 11) % ALL.length, x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 const reels = $$('.reel ul');
 order.forEach(([id, name], i) => {
@@ -112,9 +113,18 @@ order.forEach(([id, name], i) => {
   // Внутри рамки кусочек того же города, у каждой свой
   const pic = Object.assign(document.createElement('div'), { className: 'pic' });
   pic.style.setProperty('--x', `${13 + (i * 16) % 78}%`); pic.style.setProperty('--y', `${43 + (i * 13) % 40}%`);
-  li.append(pic, Object.assign(new Image(), { className: 'frame', alt: '', loading: 'lazy', src: `frames/${id}.svg` }), Object.assign(document.createElement('span'), { textContent: name }));
+  li.append(pic, Object.assign(new Image(), { className: 'frame', alt: '', loading: 'lazy', src: `frames/${id}.webp` }), Object.assign(document.createElement('span'), { textContent: name }));
   reels[i % 2].append(li);
 });
+// Вторая половина ряда для бесконечного хода. Картинки грузятся заранее, целым рядом, и едут только когда раздел рядом
+reels.forEach((ul) => {
+  ul.style.setProperty('--n', ul.children.length);
+  [...ul.children].forEach((li) => { const c = li.cloneNode(true); c.className = 'again'; c.setAttribute('aria-hidden', 'true'); ul.append(c); });
+});
+new IntersectionObserver(([e]) => {
+  $('.framing').classList.toggle('near', e.isIntersecting);
+  if (e.isIntersecting) $$('.reel .frame[loading]').forEach((x) => x.removeAttribute('loading'));
+}, { rootMargin: '600px 0px' }).observe($('.framing'));
 $('.own input').onchange = (e) => {
   const file = e.target.files[0]; if (!file) return;
   $('.framing').style.setProperty('--mine', `url(${URL.createObjectURL(file)})`);
