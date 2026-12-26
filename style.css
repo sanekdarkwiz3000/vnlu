@@ -5,6 +5,7 @@
   --show: "Unbounded", "Onest", system-ui, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; }
+html.wait body { visibility: hidden; }
 html { background: var(--night); scroll-behavior: smooth; scrollbar-color: #2c3a42 var(--night); }
 body { font: 400 18px/1.6 "Onest", system-ui, sans-serif; color: var(--chalk); overflow-x: clip; }
 h2, h3, dt, .line, .choice, .clock, .lead { font-family: var(--show); font-weight: 400; }
@@ -29,7 +30,12 @@ main > section:last-child { padding-bottom: var(--gap); }
 .hero { height: 100vh; height: 100svh; min-height: 560px; display: grid; grid-template-rows: auto 1fr auto; padding: 0 var(--edge); }
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 46%; z-index: -1; background: linear-gradient(transparent, rgba(6, 11, 16, .82) 78%, var(--night)); }
 .top { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
-.top span { display: flex; gap: clamp(18px, 2.4vw, 36px); }
+.top > span { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
+.top i { font-style: normal; }
+.lang { display: flex; background: rgba(6, 11, 16, .74); box-shadow: inset 0 0 0 1px rgba(238, 240, 234, .16); }
+.lang button { min-width: 42px; padding: 7px 0; font-size: 14px; line-height: 1.4; color: var(--fog); transition: background-color .25s, color .25s; }
+.lang button:hover { color: var(--chalk); }
+.lang [aria-pressed="true"] { background: rgba(238, 240, 234, .16); color: var(--chalk); }
 .top .tg-icon { width: 19px; height: 19px; margin-right: 8px; vertical-align: -3px; }
 .brand { display: flex; align-items: center; gap: 12px; font: 400 23px var(--show); text-decoration: none; }
 .brand img { width: 52px; height: 52px; }
@@ -67,8 +73,8 @@ main > section:last-child { padding-bottom: var(--gap); }
 
 /* ---------- Часы ---------- */
 main > .hours { background: linear-gradient(var(--night), rgba(6, 11, 16, .3) 16%, rgba(6, 11, 16, .42) 38%, var(--night) 66%); }
-.clock { font-size: clamp(48px, 16.6vw, 400px); line-height: 1; letter-spacing: 0; max-width: none; white-space: nowrap; color: var(--lamp); margin: 2vh 0 4vh; display: flex; justify-content: space-between; }
-.clock span { display: block; width: .84em; text-align: center; }
+.clock { font-size: clamp(46px, 15.8vw, 380px); line-height: 1; letter-spacing: 0; max-width: none; white-space: nowrap; color: var(--lamp); margin: 2vh 0 4vh; display: flex; justify-content: space-between; }
+.clock span { display: block; width: .9em; text-align: center; }
 .clock span.c { width: .34em; }
 .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px clamp(30px, 6vw, 110px); margin-bottom: clamp(50px, 9vh, 100px); }
 .lead { font-size: clamp(19px, 1.8vw, 28px); line-height: 1.45; max-width: 24em; }
@@ -171,7 +177,12 @@ dialog::backdrop { background: rgba(3, 6, 9, .93); }
   .pair { grid-template-columns: 1fr; margin: 0 calc(var(--edge) * -1); }
   .more dl { grid-template-columns: 1fr; gap: 28px; }
 }
-@media (max-width: 480px) { .brand { font-size: 19px; gap: 8px; } .brand img { width: 44px; height: 44px; } }
-@media (max-width: 370px) { .top span { gap: 12px; } .top span a { font-size: 14px; } .top .tg-icon { width: 16px; height: 16px; margin-right: 5px; } .brand { font-size: 16px; } .brand img { width: 36px; height: 36px; } }
+@media (max-width: 600px) {
+  .brand { font-size: 19px; gap: 8px; } .brand img { width: 44px; height: 44px; }
+  /* Вместо слова «Связь» только значок, иначе шапка не помещается */
+  .top > span { gap: 14px; } .top > span > a { font-size: 16px; } .top i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .top .tg-icon { width: 26px; height: 26px; margin: 0; vertical-align: middle; } .lang button { min-width: 36px; }
+}
+@media (max-width: 370px) { .line { font-size: 16px; } .top > span { gap: 10px; } .top > span > a { font-size: 14px; } .top .tg-icon { width: 22px; height: 22px; } .lang button { min-width: 31px; font-size: 13px; } .brand { font-size: 16px; } .brand img { width: 36px; height: 36px; } }
 @media (min-width: 1100px) { .line { min-height: calc(1.45em * 2); } }
 @media (max-height: 640px) and (min-width: 861px) { .choice { padding: 11px 24px 13px; } .line { min-height: calc(1.45em * 2); } }
